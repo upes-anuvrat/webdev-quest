@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive introduction to HTML, CSS, and JavaScript.">
+  <title>WebDev Quest</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home">WebDev<span>Quest</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#html">HTML</a><a href="#css">CSS</a><a href="#javascript">JavaScript</a><a href="#practice">Practice</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <p class="eyebrow">YOUR FRONT-END LEARNING SPACE</p>
+      <h1>Understand the web.<br><span>Build it yourself.</span></h1>
+      <p>Explore the building blocks of the web through concise lessons, practical examples, and a quick knowledge check.</p>
+      <a class="button" href="#html">Start learning</a>
+    </section>
+
+    <section class="lesson" id="html">
+      <p class="eyebrow">MODULE 01</p><h2>HTML — structure the page</h2>
+      <p>HTML describes the meaning and structure of webpage content. Semantic elements make documents easier to understand and maintain.</p>
+      <div class="lesson-grid">
+        <article class="panel"><h3>Document skeleton</h3><pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;title&gt;My page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main&gt;Hello, web!&lt;/main&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre></article>
+        <article class="panel"><h3>Useful elements</h3><ul><li><code>&lt;header&gt;</code> — introductory content</li><li><code>&lt;nav&gt;</code> — navigation links</li><li><code>&lt;main&gt;</code> — primary page content</li><li><code>&lt;section&gt;</code> — thematic grouping</li><li><code>&lt;footer&gt;</code> — closing information</li></ul></article>
+      </div>
+    </section>
+
+    <section class="lesson" id="css">
+      <p class="eyebrow">MODULE 02</p><h2>CSS — style the experience</h2>
+      <p>CSS controls how HTML elements look and how they are arranged across different screen sizes.</p>
+      <div class="lesson-grid">
+        <article class="panel"><h3>The box model</h3><div class="box-demo"><div class="box-padding"><div class="box-content">Content</div></div></div><p class="muted">Content → padding → border → margin</p></article>
+        <article class="panel"><h3>Flexbox layout</h3><div class="flex-demo"><span>One</span><span>Two</span><span>Three</span></div><pre><code>.container {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}</code></pre></article>
+      </div>
+      <article class="panel"><h3>Responsive design</h3><p>Media queries apply styles when a viewport or device condition is met.</p><pre><code>@media (max-width: 700px) {
+  .lesson-grid {
+    grid-template-columns: 1fr;
+  }
+}</code></pre></article>
+    </section>
+
+    <section class="lesson" id="javascript">
+      <p class="eyebrow">MODULE 03</p><h2>JavaScript — add interaction</h2>
+      <p>JavaScript lets a webpage respond to user actions and update the Document Object Model (DOM).</p>
+      <div class="lesson-grid">
+        <article class="panel"><h3>Try a DOM update</h3><p id="demo-message">The message will change when you press the button.</p><button class="button" id="demo-button" type="button">Update message</button></article>
+        <article class="panel"><h3>Event listener example</h3><pre><code>const button =
+  document.querySelector("#demo-button");
+
+button.addEventListener("click", () => {
+  document.querySelector("#demo-message")
+    .textContent = "The DOM has changed!";
+});</code></pre></article>
+      </div>
+      <article class="panel"><h3>Mini form validation</h3><form id="name-form" novalidate><label for="learner-name">Your name</label><input id="learner-name" name="name" type="text" placeholder="Enter your name" required minlength="2"><button class="button" type="submit">Check input</button><p id="form-feedback" class="feedback" aria-live="polite"></p></form></article>
+    </section>
+
+    <section class="lesson" id="practice">
+      <p class="eyebrow">KNOWLEDGE CHECK</p><h2>Practice quiz</h2>
+      <div class="quiz panel">
+        <div class="quiz-top"><span id="quiz-topic">WEB FUNDAMENTALS</span><span id="quiz-progress">QUESTION 1 / 8</span></div>
+        <div class="progress"><span id="progress-fill"></span></div>
+        <h3 id="question-text">Which pair describes the basic request-and-response participants when a webpage is accessed?</h3>
+        <div id="answer-options" class="options"></div>
+        <p id="quiz-feedback" class="feedback" aria-live="polite"></p>
+        <div class="quiz-actions"><button class="button" id="next-question" type="button" disabled>Next question</button><button class="button secondary" id="restart-quiz" type="button">Restart</button></div>
+      </div>
+    </section>
+  </main>
+  <footer><p>WebDev Quest · A front-end learning project</p></footer>
+</body>
+</html>
